@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrustLens</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <!-- ── Header ──────────────────────────────── -->
+  <header class="header">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <span class="logo-text">TrustLens</span>
+    </div>
+    <button id="rescanBtn" class="rescan-btn" title="Re-scan this page">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <polyline points="23 4 23 10 17 10"/>
+        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- ── URL Display ──────────────────────────── -->
+  <div class="url-bar">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/>
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+    </svg>
+    <span id="urlDisplay" class="url-text">Loading...</span>
+  </div>
+
+  <!-- ── Loading State ───────────────────────── -->
+  <div id="loadingState" class="loading-state">
+    <div class="pulse-ring"></div>
+    <div class="loading-text">
+      <p class="loading-title">AI Agents Analyzing</p>
+      <p class="loading-sub" id="loadingSubText">Inspecting URL structure...</p>
+    </div>
+  </div>
+
+  <!-- ── Result State ────────────────────────── -->
+  <div id="resultState" class="result-state hidden">
+
+    <!-- Risk Meter -->
+    <div class="risk-section">
+      <div class="risk-meter-wrap">
+        <svg class="risk-arc" viewBox="0 0 120 70">
+          <path class="arc-bg" d="M10,65 A55,55,0,0,1,110,65" />
+          <path class="arc-fill" id="arcFill" d="M10,65 A55,55,0,0,1,110,65"
+                stroke-dasharray="0 173" />
+        </svg>
+        <div class="risk-score-center">
+          <span id="riskScore" class="risk-number">--</span>
+          <span class="risk-label">/ 100</span>
+        </div>
+      </div>
+
+      <div class="verdict-pill" id="verdictPill">
+        <span id="verdictIcon">●</span>
+        <span id="verdictText">Unknown</span>
+      </div>
+    </div>
+
+    <!-- Intent & Explanation -->
+    <div class="info-card">
+      <div class="info-row">
+        <span class="info-label">Intent</span>
+        <span id="intentText" class="info-value">—</span>
+      </div>
+      <div class="divider"></div>
+      <p id="explanationText" class="explanation">—</p>
+    </div>
+
+    <!-- Agent Breakdown -->
+    <div class="agents-section">
+      <h3 class="agents-title">Agent Analysis</h3>
+      <div class="agents-grid">
+        <div class="agent-card" id="agent-url">
+          <div class="agent-header">
+            <span class="agent-icon">🔗</span>
+            <span class="agent-name">URL Intel</span>
+          </div>
+          <p class="agent-result" id="agent-url-text">—</p>
+        </div>
+        <div class="agent-card" id="agent-domain">
+          <div class="agent-header">
+            <span class="agent-icon">🌐</span>
+            <span class="agent-name">Domain</span>
+          </div>
+          <p class="agent-result" id="agent-domain-text">—</p>
+        </div>
+        <div class="agent-card" id="agent-ssl">
+          <div class="agent-header">
+            <span class="agent-icon">🔒</span>
+            <span class="agent-name">SSL</span>
+          </div>
+          <p class="agent-result" id="agent-ssl-text">—</p>
+        </div>
+        <div class="agent-card" id="agent-content">
+          <div class="agent-header">
+            <span class="agent-icon">📄</span>
+            <span class="agent-name">Content</span>
+          </div>
+          <p class="agent-result" id="agent-content-text">—</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── Error State ─────────────────────────── -->
+  <div id="errorState" class="error-state hidden">
+    <div class="error-icon">⚠</div>
+    <p class="error-title">Backend Unavailable</p>
+    <p class="error-sub">Ensure the TrustLens API is running on localhost:8000</p>
+  </div>
+
+  <footer class="footer">
+    <span>TrustLens v1.0 · AI Multi-Agent Security</span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

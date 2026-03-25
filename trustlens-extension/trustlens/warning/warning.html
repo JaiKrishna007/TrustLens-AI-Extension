@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrustLens – Dangerous Website Warning</title>
+  <link rel="stylesheet" href="warning.css" />
+</head>
+<body>
+
+  <div class="warning-container">
+
+    <!-- Shield Icon -->
+    <div class="shield-wrap">
+      <div class="shield-icon">
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+      </div>
+      <div class="shield-pulse"></div>
+    </div>
+
+    <!-- Headline -->
+    <h1 class="headline">Dangerous Website Detected</h1>
+    <p class="subline">TrustLens AI agents have flagged this website as potentially malicious.</p>
+
+    <!-- URL Display -->
+    <div class="url-box">
+      <span class="url-label">Blocked URL</span>
+      <span class="url-value" id="blockedUrl">—</span>
+    </div>
+
+    <!-- Risk Score -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <span class="stat-value danger" id="riskScore">—</span>
+        <span class="stat-label">Risk Score</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value danger" id="verdictDisplay">—</span>
+        <span class="stat-label">Verdict</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value warn" id="intentDisplay">—</span>
+        <span class="stat-label">Intent</span>
+      </div>
+    </div>
+
+    <!-- Explanation -->
+    <div class="explanation-box">
+      <p id="explanationText">Analysis details unavailable.</p>
+    </div>
+
+    <!-- Threat Detail List -->
+    <div class="threat-list">
+      <div class="threat-item">
+        <span class="threat-icon">⚠</span>
+        <span>This site may steal your passwords or personal information.</span>
+      </div>
+      <div class="threat-item">
+        <span class="threat-icon">⚠</span>
+        <span>Attackers may trick you into installing harmful software.</span>
+      </div>
+      <div class="threat-item">
+        <span class="threat-icon">⚠</span>
+        <span>The domain may be impersonating a legitimate website.</span>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="actions">
+      <button class="btn-back" id="goBackBtn">
+        ← Go Back to Safety
+      </button>
+      <button class="btn-continue" id="continueBtn">
+        Proceed Anyway (Not Recommended)
+      </button>
+    </div>
+
+    <p class="legal-note">
+      TrustLens uses AI-powered multi-agent analysis. Results are advisory and may not be 100% accurate.
+    </p>
+
+  </div>
+
+  <script src="warning.js"></script>
+</body>
+</html>
